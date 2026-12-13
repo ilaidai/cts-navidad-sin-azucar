@@ -1,0 +1,54 @@
+:root{--g:#1f6b46;--gd:#14452e;--r:#b8412f;--au:#c9962b;--bg:#fbf8f1;--card:#fff;--tx:#2a2a26;--mut:#6b6a60;--ln:#e6dfcf}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
+#app{max-width:860px;margin:0 auto;padding:0 14px 40px}
+button{font:inherit;cursor:pointer;color:inherit}
+.top{display:flex;align-items:center;gap:14px;padding:16px 4px 10px;border-bottom:4px solid var(--g);margin-bottom:14px}
+.logo{height:46px;width:auto;flex:none}
+.ttl h1{font-family:Georgia,"Times New Roman",serif;font-size:1.35rem;line-height:1.2;margin:0;color:var(--gd)}
+.ttl p{margin:2px 0 0;color:var(--r);font-size:.85rem;font-weight:600}
+.tabs,.chips,.views{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}
+.tab,.chip,.view{flex:none;min-height:52px;padding:10px 18px;border-radius:30px;border:2px solid var(--g);background:#fff;color:var(--gd);font-weight:700}
+.tab.on{background:var(--g);color:#fff}
+.chip{border-color:var(--au);min-height:46px;padding:6px 16px;font-weight:600}
+.chip.on{background:var(--au);color:#fff}
+.views{border-top:1px solid var(--ln);padding-top:10px}
+.view{flex:1;border-radius:12px;border-color:var(--ln);text-align:center}
+.view.on{background:var(--gd);color:#fff;border-color:var(--gd)}
+.bar{display:flex;align-items:center;gap:12px;background:#f1ece0;border-radius:14px;padding:8px 14px;margin:4px 0 10px}
+.bar .lbl{flex:1;font-weight:600}
+.step{width:52px;height:52px;border-radius:50%;border:2px solid var(--g);background:#fff;font-size:1.6rem;font-weight:700;color:var(--g)}
+.bar .n{font-size:1.5rem;min-width:36px;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:6px}
+.card{display:block;text-align:left;border:0;padding:0;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.09)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#eee}
+.cb{padding:10px 14px 14px}
+.cb h3{margin:4px 0;font-family:Georgia,serif;font-size:1.08rem;line-height:1.25}
+.role{display:inline-block;background:var(--g);color:#fff;border-radius:20px;padding:2px 12px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.meta{margin:0;color:var(--mut);font-size:.88rem}
+.recipe .hero{width:100%;border-radius:16px;max-height:420px;object-fit:cover}
+.recipe h2{font-family:Georgia,serif;color:var(--gd);margin:12px 0 6px}
+.recipe h3{color:var(--r);margin:20px 0 6px;font-family:Georgia,serif}
+.back{min-height:52px;padding:8px 20px;border-radius:30px;border:2px solid var(--g);background:#fff;font-weight:700;color:var(--gd);margin:4px 0 12px}
+.pill{display:inline-block;background:#f1ece0;border-radius:20px;padding:4px 14px;margin:0 6px 6px 0;font-weight:600}
+.pill.g{background:var(--g);color:#fff}
+.ing li,.steps li{margin:8px 0}
+.ing{padding-left:22px}.steps{padding-left:26px}
+.steps li::marker{font-weight:800;color:var(--g)}
+.list .hint,.cnt{color:var(--mut);margin:4px 0}
+.cnt{font-weight:700;color:var(--gd)}
+.shop{list-style:none;padding:0;margin:8px 0}
+.shop li{background:#fff;border:1px solid var(--ln);border-radius:12px;margin:7px 0}
+.shop label{display:flex;gap:14px;align-items:center;padding:12px 14px;min-height:56px;cursor:pointer}
+.shop input{width:28px;height:28px;flex:none;accent-color:var(--g)}
+.shop li.x span{text-decoration:line-through;color:var(--mut)}
+.ghost{min-height:52px;padding:8px 22px;border-radius:30px;border:2px solid var(--r);background:#fff;color:var(--r);font-weight:700;margin-top:8px}
+.times .tin{display:flex;align-items:center;gap:12px;background:#f1ece0;border-radius:14px;padding:10px 14px;margin-bottom:10px}
+.times .tin label{flex:1;font-weight:600}
+.times input[type=time]{font:inherit;font-size:1.3rem;padding:8px 10px;border-radius:10px;border:2px solid var(--g)}
+.blk{background:#fff;border-left:6px solid var(--au);border-radius:12px;padding:6px 16px 10px;margin:12px 0}
+.blk h3{font-family:Georgia,serif;color:var(--gd);margin:8px 0}
+.blk .t{margin:6px 0}.blk .hr b{display:inline-block;min-width:3.4em;color:var(--r)}
+.foot{color:var(--mut);font-size:.8rem;text-align:center;margin-top:28px}
+@media(min-width:700px){html{font-size:20px}}
