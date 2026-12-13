@@ -35,7 +35,11 @@ function render(){
     ms.forEach(function(m,i){chips.appendChild(h('button',{class:'chip'+(i===S.menu?' on':''),onclick:function(){S.menu=i;render();}},[D.kind==='plan'?tpl(U.dayN,{n:S.tab*7+i+1}):menuLabel(m,i)]));});
     root.appendChild(chips);
   }
-  var bar=h('div',{class:'bar'},[
+  var bar;
+  if(U.peopleOpts){
+    bar=h('div',{class:'bar'},[h('span',{class:'lbl',text:U.people})]);
+    U.peopleOpts.forEach(function(v){bar.appendChild(h('button',{class:'chip'+(S.n===v?' on':''),onclick:function(){S.n=v;lset('n',S.n);render();}},[String(v)]));});
+  } else bar=h('div',{class:'bar'},[
     h('span',{class:'lbl',text:U.people}),
     h('button',{class:'step','aria-label':'-',onclick:function(){if(S.n>1){S.n--;lset('n',S.n);render();}}},['−']),
     h('strong',{class:'n',text:String(S.n)}),
@@ -56,10 +60,15 @@ function card(role,id){
   return h('button',{class:'card',onclick:function(){S.rid=id;S.from=role;render();}},[
     h('img',{src:ROOT+r.img,alt:r.t,loading:'lazy'}),
     h('div',{class:'cb'},[h('span',{class:'role',text:U.roles[role]||''}),h('h3',{text:r.t}),
-      h('p',{class:'meta',text:r.m+' '+U.min+' · '+tpl(U.servN,{n:r.s})})])]);
+      h('p',{class:'meta',text:r.m+' '+U.min+' · '+tpl(U.servN,{n:r.s})+(r.af?' · '+r.af.c:'')})])]);
 }
 function menuView(m){
   var w=h('section',{class:'cards'});
+  if(m.guide&&U.guides&&U.guides[m.guide]){
+    var g=h('div',{class:'list',style:'grid-column:1/-1'});
+    U.guides[m.guide].forEach(function(sec){g.appendChild(h('h3',{text:sec.h}));g.appendChild(h('ul',{class:'ing'},sec.items.map(function(t){return h('li',{text:t});})));});
+    w.appendChild(g);
+  }
   m.items.forEach(function(it){w.appendChild(card(it[0],it[1]));});
   return w;
 }
@@ -69,7 +78,7 @@ function recipeView(){
     h('button',{class:'back',onclick:function(){S.rid=null;render();}},['← '+U.back]),
     h('img',{class:'hero',src:ROOT+r.img,alt:r.t}),
     h('h2',{text:r.t}),
-    h('p',{class:'chips2'},[h('span',{class:'pill',text:'⏱ '+r.m+' '+U.min}),h('span',{class:'pill',text:tpl(U.servN,{n:r.s})}),h('span',{class:'pill g',text:tpl(U.forN,{n:S.n})})]),
+    h('p',{class:'chips2'},[h('span',{class:'pill',text:'⏱ '+r.m+' '+U.min}),h('span',{class:'pill',text:tpl(U.servN,{n:r.s})}),h('span',{class:'pill g',text:tpl(U.forN,{n:S.n})}),(r.af?h('span',{class:'pill',text:tpl(U.afN,{c:r.af.c,m:r.af.m})}):null)]),
     h('h3',{text:U.ingr}),
     h('ul',{class:'ing'},r.ing.map(function(l){return h('li',{text:C.scaleLine(l,f)});})),
     h('h3',{text:U.steps}),
@@ -115,7 +124,7 @@ function timeView(m){
 }
 function boot(){
   fetch('data.json').then(function(r){return r.json();}).then(function(j){
-    D=j; U=j.ui; S.n=lget('n',4); S.time=lget('time',U.defaultTime||'21:00'); D.timeline=!!U.timeline;
+    D=j; U=j.ui; S.n=lget('n',U.defaultN||4); if(U.peopleOpts&&U.peopleOpts.indexOf(S.n)<0) S.n=U.defaultN||U.peopleOpts[0]; S.time=lget('time',U.defaultTime||'21:00'); D.timeline=!!U.timeline;
     document.title=U.title; render();
   }).catch(function(){$('#app').textContent='⚠';});
   if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
